@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Aswin ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fbc2eb);
+  background-size: 400% 400%;
+  animation: gradientFlow 12s ease infinite;
+  color: white;
+  overflow-x: hidden;
+  font-family: 'Poppins', sans-serif;
+}
+
+@keyframes gradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  margin-top: 40px;
+  white-space: nowrap;
+}
+
+p {
+  font-size: 18px;
+  line-height: 1.6;
+  margin: 10px 20px;
+}
+
+button {
+  padding: 14px 28px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(to right, #ff4e8a, #ff6f91);
+  color: white;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  margin-top: 25px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+.hidden {
+  display: none;
+}
+
+.secret {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 25px;
+  border-radius: 20px;
+  margin: 20px;
+  backdrop-filter: blur(10px);
+}
+
+.heart {
+  position: fixed;
+  bottom: -10px;
+  font-size: 20px;
+  animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-800px); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="https://assets.mixkit.co/music/preview/mixkit-romantic-piano-1488.mp3" type="audio/mpeg">
+</audio>
+
+<h1>🇵🇱 ❤️ To My Aswin ❤️ 🇮🇳</h1>
+
+<p>Distance: India ↔ Poland</p>
+<p>Love: Infinite ♾️</p>
+<p style="font-size:18px;">
+You are the love of my life and my best friend - all in one ❤️
+</p>
+
+<button onclick="startExperience()">Open Your Heart 💌</button>
+
+<div id="page1" class="hidden">
+  <h2 style="font-family:'Playfair Display', serif;">Hey My Future Husband 🥹</h2>
+  <p>
+    Right now you're in Poland.<br>
+    I’m here missing you.<br><br>
+
+    But even with miles between us,<br>
+    I have never felt closer to anyone.<br><br>
+
+    You are my calm.<br>
+    My strength.<br>
+    My <span onclick="tapForever()" style="text-decoration: underline; cursor: pointer;">Forever</span>.
+  </p>
+  <button onclick="nextPage2()">One More Click ❤️</button>
+</div>
+
+<div id="page2" class="hidden">
+  <h2 style="font-family:'Playfair Display', serif;">December is Coming… 💍</h2>
+  <p>
+    Soon… no more distance.<br>
+    No more time zones.<br>
+    No more video call goodnights.<br><br>
+
+    I’ll finally get to hold you without counting days.<br><br>
+
+    Happy Valentine’s Day, Aswin.<br><br>
+
+    I choose you.<br>
+    Today.<br>
+    Tomorrow.<br>
+    Forever.<br><br>
+
+    ~ Your Muth ❤️
+  </p>
+</div>
+
+<div id="secretMessage" class="hidden secret">
+  <h2 style="font-family:'Playfair Display', serif;">💌 Secret Message 💌</h2>
+  <p>
+    If you found this… it means you tapped “Forever” 5 times 🥹<br><br>
+
+    You are not just the love of my life.<br>
+    You are my best friend😘.<br>
+    My safe place.<br>
+    My person.<br><br>
+
+    I feel peaceful choosing you every single day.<br><br>
+
+    No matter which country we are in,<br>
+    My heart already lives with you.<br><br>
+
+    December can’t come fast enough 💍❤️
+  </p>
+</div>
+
+<script>
+let foreverClicks = 0;
+
+function startExperience() {
+  document.getElementById("bgMusic").play();
+  document.getElementById("page1").classList.remove("hidden");
+  createHearts();
+}
+
+function nextPage2() {
+  document.getElementById("page2").classList.remove("hidden");
+}
+
+function tapForever() {
+  foreverClicks++;
+  if (foreverClicks === 5) {
+    document.getElementById("secretMessage").classList.remove("hidden");
+  }
+}
+
+function createHearts() {
+  setInterval(function() {
+    var heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(function() {
+      heart.remove();
+    }, 6000);
+  }, 500);
+}
+</script>
+
+</body>
+</html>
